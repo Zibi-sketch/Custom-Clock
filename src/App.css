@@ -1,0 +1,55 @@
+#dateAndTime {
+    color: white;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-size: 110px;
+}
+
+.zeClock {
+    background-color: rgba(72, 125, 137, 0.514);
+    border: 20px double beige;
+    border-radius: 30px;
+    text-align: center;
+    padding: 25px;
+}
+
+body {
+    margin: 0;                 
+    display: flex;             
+    justify-content: center;   
+    align-items: center;
+    min-height: 100vh;
+
+    background-image: url(https://static.vecteezy.com/system/resources/thumbnails/011/208/814/small/technology-background-analog-clock-time-vector.jpg);
+    background-attachment: fixed;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+/*Making a spinning*/
+body::before {
+    /*Making a box*/
+    content: "";
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    top: 10%;
+    right: 10%;
+    
+    /*Turning it into a circle*/
+    border: 4px dashed rgba(245, 245, 220, 0.25); /* beige with transparency */
+    border-radius: 50%;
+    
+    /*Animating the circle*/
+    animation: spinClockwise 20s linear infinite;
+    z-index: -1; 
+}
+
+/*Defining the rotation animation*/
+@keyframes spinClockwise {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
